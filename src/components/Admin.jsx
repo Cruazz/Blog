@@ -412,7 +412,7 @@ export function AdminLogin({ onLogin }) {
   }
 
   return (
-    <div className="page">
+    <div className="page admin-page">
       <div className="admin-login">
         <h2>Admin</h2>
         <p>Sign in to manage your posts.</p>
@@ -508,7 +508,7 @@ export function AdminPanel({ token, onLogout, onPostsChange, categories, onCateg
   }
 
   if (editing !== null) return (
-    <div className="page">
+    <div className="page admin-page">
       <div className="admin-panel">
         <div className="admin-header">
           <h2>{editing.id ? "Edit post" : "New post"}</h2>
@@ -577,7 +577,7 @@ export function AdminPanel({ token, onLogout, onPostsChange, categories, onCateg
   );
 
   return (
-    <div className="page">
+    <div className="page admin-page">
       <div className="admin-panel">
         <div className="admin-header">
           <h2>{tab === "posts" ? "Posts" : tab === "projects" ? "Projects" : tab === "tavern" ? "Tavern" : "Settings"}</h2>
