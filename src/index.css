@@ -4072,3 +4072,14 @@ img {
   object-fit: contain;
   margin: 1.5rem auto 2rem;
 }
+/* Keep every article image compact, including the featured cover. */
+.scroll-open-content .post-body img,
+.scroll-open-content > .post-hero-image {
+  display: block;
+  width: auto;
+  max-width: min(100%, 520px);
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  margin: 1.25rem auto 1.5rem;
+}
