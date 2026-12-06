@@ -452,13 +452,16 @@ export function WorkshopModal({ onClose }) {
           <div key={p.id} className="crate-item" onClick={() => setOpenId(openId === p.id ? null : p.id)}>
             {/* Crate lid */}
             <div className={`crate-lid${openId === p.id ? " open" : ""}`}>
-              <div className="crate-lid-planks">
+              <div className="crate-lid-planks" aria-hidden="true">
                 <div className="crate-plank" />
                 <div className="crate-plank" />
                 <div className="crate-plank" />
               </div>
-              <div className="crate-lid-label">{p.name}</div>
-              <div className="crate-latch">●</div>
+              <div className="crate-lid-content">
+                <span className="crate-lid-kicker">Project blueprint</span>
+                <div className="crate-lid-label">{p.name}</div>
+              </div>
+              <div className="crate-latch">{openId === p.id ? "CLOSE ↑" : "OPEN ↓"}</div>
             </div>
             {/* Blueprint inside */}
             {openId === p.id && (
