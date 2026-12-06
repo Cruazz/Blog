@@ -2724,6 +2724,17 @@ img {
   animation: crateOpen 0.2s ease;
 }
 
+.blueprint-panel .project-slider-item {
+  flex: 0 0 100%;
+  width: 100%;
+  height: clamp(300px, 55vw, 680px);
+}
+
+.blueprint-panel .project-slider-item img {
+  object-fit: contain;
+  background: #081321;
+}
+
 @keyframes crateOpen {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
