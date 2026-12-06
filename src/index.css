@@ -2663,7 +2663,7 @@ img {
   cursor: pointer;
   border-radius: 4px;
   overflow: hidden;
-  transition: transform 0.15s ease;
+  transition: transform 0.25s ease-out;
 }
 .crate-item:hover { transform: translateY(-3px); }
 
@@ -2681,12 +2681,12 @@ img {
   position: relative;
   overflow: hidden;
   box-shadow: inset 0 1px rgba(255, 223, 151, 0.28), inset 0 -5px rgba(45, 24, 7, 0.2);
-  transition: transform 0.2s ease;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .crate-lid.open {
-  border-radius: 4px 4px 0 0;
-  transform: perspective(400px) rotateX(-15deg);
-  transform-origin: bottom center;
+  border-color: #ffda76;
+  border-radius: 4px;
+  transform: translateY(-2px);
 }
 
 .crate-lid-planks {
@@ -2753,7 +2753,7 @@ img {
   border-top: none;
   border-radius: 0 0 4px 4px;
   padding: 20px;
-  animation: crateOpen 0.2s ease;
+  animation: crateOpen 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .blueprint-panel .project-slider-item {
@@ -2768,8 +2768,8 @@ img {
 }
 
 @keyframes crateOpen {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(-10px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .blueprint-header {
