@@ -4088,3 +4088,65 @@ img {
 .scroll-open-content > .post-hero-image {
   max-width: min(100%, 360px);
 }
+
+/* Navbar controls use the village game's crisp, carved-button style. */
+.blog-nav .nav-game-button {
+  min-height: 44px;
+  padding: 5px 12px;
+  border: 2px solid #5b4428;
+  border-radius: 4px;
+  background: #161c2d;
+  color: #ebdcb9;
+  box-shadow: 0 3px 0 #080b14;
+  backdrop-filter: none;
+  font-family: var(--font-game-mono);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.blog-nav .nav-game-theme .theme-toggle-icon {
+  color: #ffeb60;
+}
+
+.blog-nav .nav-game-button:hover {
+  transform: translateY(-1px);
+  border-color: #ffeb60;
+  background: #30281c;
+  box-shadow: 0 4px 0 #080b14;
+}
+
+.blog-nav .nav-game-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #080b14;
+}
+
+.blog-nav .nav-game-button:focus-visible {
+  outline: 2px solid #ffeb60;
+  outline-offset: 3px;
+}
+
+.light .blog-nav .nav-game-button {
+  border-color: #8d6428;
+  background: #f6eedb;
+  color: #382510;
+  box-shadow: 0 3px 0 #c1a875;
+}
+
+.light .blog-nav .nav-game-theme .theme-toggle-icon {
+  color: #8d6428;
+}
+
+.light .blog-nav .nav-game-button:hover {
+  border-color: #5d3e23;
+  background: #e8d8b7;
+  box-shadow: 0 4px 0 #c1a875;
+}
+
+.light .blog-nav .nav-game-button:active {
+  box-shadow: 0 1px 0 #c1a875;
+}
+
+.light .blog-nav .nav-game-button:focus-visible {
+  outline-color: #5d3e23;
+}

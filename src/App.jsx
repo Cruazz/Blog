@@ -71,8 +71,8 @@ function Nav({ page, setPage, light, setLight, token, onLogout }) {
       </ul>
 
       <div className="nav-actions">
-        {token && <button className="theme-toggle" onClick={onLogout}>Log out</button>}
-        <button className="theme-toggle" aria-label={light ? 'Switch to night theme' : 'Switch to day theme'} onClick={() => setLight(v => !v)}>
+        {token && <button className="theme-toggle nav-game-button nav-game-logout" onClick={onLogout}>Log out</button>}
+        <button className="theme-toggle nav-game-button nav-game-theme" aria-label={light ? 'Switch to night theme' : 'Switch to day theme'} onClick={() => setLight(v => !v)}>
           <span className="theme-toggle-icon">{light ? "☾" : "☀"}</span>
           <span className="theme-toggle-text">{light ? " Night" : " Day"}</span>
         </button>
