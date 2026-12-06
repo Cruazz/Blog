@@ -2727,7 +2727,7 @@ img {
 .blueprint-panel .project-slider-item {
   flex: 0 0 100%;
   width: 100%;
-  height: clamp(220px, 35vw, 420px);
+  height: clamp(180px, 26vw, 320px);
 }
 
 .blueprint-panel .project-slider-item img {
