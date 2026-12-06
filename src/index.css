@@ -2641,10 +2641,12 @@ img {
 ══════════════════════════════════════════════════════════════════════════ */
 .workshop-search { margin-bottom: 16px; }
 
+.game-modal-content:has(.crate-grid) { max-width: 1080px; }
+
 .crate-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 18px;
   padding-bottom: 1rem;
 }
 
@@ -2670,7 +2672,7 @@ img {
   background: linear-gradient(to bottom, #8a5a20, #6b3d10);
   border: 2px solid #c4872a;
   border-radius: 4px 4px 0 0;
-  padding: 10px 12px 8px;
+  padding: 16px 20px 14px;
   position: relative;
   transition: transform 0.2s ease;
 }
@@ -2683,19 +2685,20 @@ img {
 .crate-lid-planks {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-bottom: 6px;
+  gap: 4px;
+  margin-bottom: 10px;
   opacity: 0.4;
 }
 .crate-plank {
-  height: 3px;
+  height: 5px;
   background: rgba(255,255,255,0.15);
   border-radius: 2px;
 }
 
 .crate-lid-label {
-  font-family: var(--font-game-display);
-  font-size: 9px;
+  font-family: var(--font-game-mono);
+  font-size: 20px;
+  font-weight: 700;
   color: #ffeb60;
   text-align: center;
   text-shadow: 1px 1px 0 #000;
@@ -2708,7 +2711,7 @@ img {
   right: 10px; top: 50%;
   transform: translateY(-50%);
   color: #e0c060;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 /* Blueprint inside */
@@ -2717,7 +2720,7 @@ img {
   border: 2px solid #c4872a;
   border-top: none;
   border-radius: 0 0 4px 4px;
-  padding: 14px;
+  padding: 20px;
   animation: crateOpen 0.2s ease;
 }
 
@@ -2735,8 +2738,9 @@ img {
 }
 
 .blueprint-title {
-  font-family: var(--font-game-display);
-  font-size: 9px;
+  font-family: var(--font-game-mono);
+  font-size: 20px;
+  font-weight: 700;
   color: #4facfe;
 }
 
@@ -2744,11 +2748,11 @@ img {
 
 .blueprint-link {
   font-family: var(--font-game-mono);
-  font-size: 13px;
+  font-size: 16px;
   color: #ffeb60;
   text-decoration: none;
   border: 1px solid #8d6428;
-  padding: 2px 8px;
+  padding: 5px 10px;
   border-radius: 3px;
   transition: all 0.15s;
 }
@@ -2756,21 +2760,21 @@ img {
 
 .blueprint-desc {
   font-family: var(--font-game-mono);
-  font-size: 15px;
+  font-size: 18px;
   color: #a0c8e0;
-  line-height: 1.5;
+  line-height: 1.65;
   margin-bottom: 10px;
 }
 
-.blueprint-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.blueprint-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .blueprint-tag {
   font-family: var(--font-game-mono);
-  font-size: 12px;
+  font-size: 15px;
   background: rgba(79,172,254,0.1);
   color: #4facfe;
   border: 1px solid #2a4a7a;
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 3px;
 }
 
