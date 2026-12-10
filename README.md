@@ -41,6 +41,11 @@ The frontend uses `/api` by default: Vite proxies it locally and Vercel rewrites
 in production. `VITE_API_URL` is only needed for a separate API origin.
 Use `CORS_ORIGINS` for additional exact origins, separated by commas.
 
+The Tavern music widget reads public listening data from ListenBrainz. Set
+`LISTENBRAINZ_USER` to the account username in the server environment. The music
+player must submit scrobbles to ListenBrainz for current and recent tracks to
+appear; the widget does not need an API key.
+
 Behind a reverse proxy, set `TRUST_PROXY_HOPS` to the verified proxy count (for
 example, `1` for a single proxy). Leaving it unset limits login attempts by the
 direct connection address. The in-memory limiter allows 10 attempts per 15 minutes;

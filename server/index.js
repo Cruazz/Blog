@@ -9,7 +9,7 @@ import categoriesRouter from "./routes/categories.js";
 import skillsRouter from "./routes/skills.js";
 import projectsRouter from "./routes/projects.js";
 import tavernRouter, { initTavernTable } from "./routes/tavern.js";
-import lastfmRouter from "./routes/lastfm.js";
+import musicRouter from "./routes/music.js";
 
 dotenv.config();
 
@@ -174,7 +174,7 @@ app.use("/api", categoriesRouter);
 app.use("/api", skillsRouter);
 app.use("/api", projectsRouter);
 app.use("/api", tavernRouter);
-app.use("/api", lastfmRouter);
+app.use("/api", musicRouter);
 
 app.use((err, _req, res, _next) => {
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'Image must be 5 MB or smaller.' });

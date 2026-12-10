@@ -87,21 +87,21 @@ function ModalWrapper({ title, subtitle, icon, onClose, children }) {
 
 // ── TAVERN MODAL — Now Playing / Status ─────────────────────────────────────
 export function TavernModal({ onClose }) {
-  const [lastfm, setLastfm] = useState(null);
-  const [lastfmLoading, setLastfmLoading] = useState(true);
+  const [music, setMusic] = useState(null);
+  const [musicLoading, setMusicLoading] = useState(true);
   const [status, setStatus] = useState(null);
   const [statusLoading, setStatusLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API}/lastfm/now-playing`, { cache: "no-store" })
+    fetch(`${API}/music/now-playing`, { cache: "no-store" })
       .then(r => r.ok ? r.json() : null)
       .then(data => {
-        setLastfm(data);
-        setLastfmLoading(false);
+        setMusic(data);
+        setMusicLoading(false);
       })
       .catch(() => {
-        setLastfm(null);
-        setLastfmLoading(false);
+        setMusic(null);
+        setMusicLoading(false);
       });
 
     fetch(`${API}/tavern/status`, { cache: "no-store" })
@@ -131,46 +131,46 @@ export function TavernModal({ onClose }) {
             <span className="tavern-card-title">Bard&apos;s Corner</span>
           </div>
           <div className="tavern-card-body">
-            {lastfmLoading ? (
+            {musicLoading ? (
               <div className="tavern-bard-loading">
                 <span className="tavern-bard-icon tavern-bard-spin">🎶</span>
                 <span>Tuning the lute...</span>
               </div>
-            ) : lastfm && lastfm.isPlaying ? (
+            ) : music && music.isPlaying ? (
               <div className="tavern-bard-active">
                 <div className="tavern-bard-art">
-                  {lastfm.albumArt
-                    ? <img src={lastfm.albumArt} alt="Album" />
+                  {music.albumArt
+                    ? <img src={music.albumArt} alt="Album" />
                     : <div className="tavern-bard-art-placeholder">🎵</div>}
                 </div>
                 <div className="tavern-bard-info">
-                  <div className="tavern-bard-title">{lastfm.title}</div>
-                  <div className="tavern-bard-artist">{lastfm.artist}</div>
-                  {lastfm.album && <div className="tavern-bard-album">{lastfm.album}</div>}
+                  <div className="tavern-bard-title">{music.title}</div>
+                  <div className="tavern-bard-artist">{music.artist}</div>
+                  {music.album && <div className="tavern-bard-album">{music.album}</div>}
                 </div>
                 <div className="tavern-bard-eq">
                   <span /><span /><span /><span />
                 </div>
-                {lastfm.url && (
-                  <a className="tavern-bard-listen" href={`https://open.spotify.com/search/${encodeURIComponent(lastfm.artist + " " + lastfm.title)}`} target="_blank" rel="noopener noreferrer">
+                {music.url && (
+                  <a className="tavern-bard-listen" href={music.url} target="_blank" rel="noopener noreferrer">
                     🎧 Listen too
                   </a>
                 )}
               </div>
-            ) : lastfm?.lastPlayed ? (
+            ) : music?.lastPlayed ? (
               <div className="tavern-bard-idle">
                 <div className="tavern-bard-art tavern-bard-art-sm">
-                  {lastfm.lastPlayed.albumArt
-                    ? <img src={lastfm.lastPlayed.albumArt} alt="Album" />
+                  {music.lastPlayed.albumArt
+                    ? <img src={music.lastPlayed.albumArt} alt="Album" />
                     : <div className="tavern-bard-art-placeholder">🎵</div>}
                 </div>
                 <div className="tavern-bard-info">
                   <div className="tavern-bard-subtitle">Last played</div>
-                  <div className="tavern-bard-title">{lastfm.lastPlayed.title}</div>
-                  <div className="tavern-bard-artist">{lastfm.lastPlayed.artist}</div>
+                  <div className="tavern-bard-title">{music.lastPlayed.title}</div>
+                  <div className="tavern-bard-artist">{music.lastPlayed.artist}</div>
                 </div>
-                {lastfm.lastPlayed.url && (
-                  <a className="tavern-bard-listen tavern-bard-listen-sm" href={`https://open.spotify.com/search/${encodeURIComponent(lastfm.lastPlayed.artist + " " + lastfm.lastPlayed.title)}`} target="_blank" rel="noopener noreferrer">
+                {music.lastPlayed.url && (
+                  <a className="tavern-bard-listen tavern-bard-listen-sm" href={music.lastPlayed.url} target="_blank" rel="noopener noreferrer">
                     🎧
                   </a>
                 )}
@@ -178,7 +178,7 @@ export function TavernModal({ onClose }) {
             ) : (
               <div className="tavern-bard-idle">
                 <span className="tavern-bard-icon">🎶</span>
-                <span>{lastfm?.error ? lastfm.error : "The bard is resting... no music playing"}</span>
+                <span>{music?.error ? music.error : "The bard is resting... no music playing"}</span>
               </div>
             )}
           </div>
