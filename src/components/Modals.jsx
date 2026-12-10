@@ -158,7 +158,7 @@ export function TavernModal({ onClose }) {
                 )}
               </div>
             ) : music?.lastPlayed ? (
-              <div className="tavern-bard-idle">
+              <div className="tavern-bard-idle tavern-bard-track">
                 <div className="tavern-bard-art tavern-bard-art-sm">
                   {music.lastPlayed.albumArt
                     ? <img src={music.lastPlayed.albumArt} alt="Album" />
@@ -170,7 +170,7 @@ export function TavernModal({ onClose }) {
                   <div className="tavern-bard-artist">{music.lastPlayed.artist}</div>
                 </div>
                 {music.lastPlayed.url && (
-                  <a className="tavern-bard-listen tavern-bard-listen-sm" href={music.lastPlayed.url} target="_blank" rel="noopener noreferrer">
+                  <a className="tavern-bard-listen tavern-bard-listen-sm" href={music.lastPlayed.url} aria-label={`Listen to ${music.lastPlayed.title} by ${music.lastPlayed.artist} on Spotify`} target="_blank" rel="noopener noreferrer">
                     🎧
                   </a>
                 )}
